@@ -1,0 +1,10 @@
+Net Sales = SUM(fact_sales[net_sales_inr])
+Refunds = SUM(fact_refunds[refund_inr])
+Net Revenue = [Net Sales] - [Refunds]
+Orders = DISTINCTCOUNT(fact_sales[order_key])  -- add order_key=channel_code&"-"&order_id in Power Query (ids collide across channels)
+AOV = DIVIDE([Net Sales],[Orders])
+Return Rate = DIVIDE([Refunds],[Net Sales])
+Net Revenue PY = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR(dim_date[date_key]))
+YoY Growth % = DIVIDE([Net Revenue]-[Net Revenue PY],[Net Revenue PY])
+Target = SUM(fact_target[target_inr])
+Target Attainment = DIVIDE([Net Revenue],[Target])
